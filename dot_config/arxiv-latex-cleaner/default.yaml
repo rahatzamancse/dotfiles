@@ -1,0 +1,7 @@
+keep_bib: true
+verbose: true
+resize_images: true
+commands_to_delete:
+  - revpos
+commands_only_to_delete:
+  - rr

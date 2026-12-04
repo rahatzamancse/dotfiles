@@ -55,6 +55,19 @@ alias pyclean="find . \
   \( -name '__pycache__' -o -name '*.pyc' -o -name '*.pyo' -o -name '.venv' \) \
   -prune -exec rm -rf {} +"
 
+# arXiv LaTeX Cleaner defaults. Config alone cannot set boolean defaults because
+# arxiv-latex-cleaner CLI defaults override config values, so repeat those flags.
+arxiv_latex_cleaner() {
+  command arxiv_latex_cleaner "$1" \
+    --config "$HOME/.config/arxiv-latex-cleaner/default.yaml" \
+    --keep_bib \
+    --verbose \
+    --resize_images \
+    --commands_to_delete revpos \
+    --commands_only_to_delete rr \
+    "${@:2}"
+}
+
 # Infisical
 alias infi_personal="infisical run --projectId=237a2bbe-5451-4767-a62b-e5fd40cd3c71 --env=personal --"
 alias infi_rosen="infisical run --projectId=237a2bbe-5451-4767-a62b-e5fd40cd3c71 --env=rosen --"
